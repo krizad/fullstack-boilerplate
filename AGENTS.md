@@ -20,7 +20,9 @@ Fullstack monorepo: Next.js 16 (`apps/web`) + NestJS 11 (`apps/api`) + Prisma 7 
 5. **NestJS emits CJS** — `@repo/database` must stay dual ESM+CJS (tsup). The `import.meta.url` shim in `packages/database/tsup.config.ts` is load-bearing; don't remove it.
 6. **Next 16 typed routes**: `LayoutProps` comes from `.next/types` — run `next typegen` before `tsc` (the `typecheck` script already does). Pages fetching runtime data need `export const dynamic = "force-dynamic"` or build fails without the API.
 7. **shadcn**: preset is Base UI (`base-nova`, neutral). Add components from `apps/web` with `pnpm dlx shadcn@latest add <name>` — never hand-edit `components.json` aliases. → skill `shadcn-add`.
-8. **Verification gate**: finish every change with `pnpm build && pnpm lint && pnpm typecheck` all green.
+8. **Auth flag**: API routes are protected by a global `AuthGuard` only when `AUTH_ENABLED=true`. Public routes use `@Public()`. Web auth UI + proxy session refresh gate on `NEXT_PUBLIC_AUTH_ENABLED`. → `docs/auth.md`.
+9. **Decorators**: use `@Pagination()` (`src/common`) for list endpoints (returns `Paginated<T>` = `{ data, meta }`) and `@Roles()` + `RolesGuard` (`src/auth`) for role checks — all respect the auth flag. → `docs/auth.md`.
+10. **Verification gate**: finish every change with `pnpm build && pnpm lint && pnpm typecheck` all green.
 
 ## Workflows
 

@@ -22,6 +22,23 @@ export interface CreateUserInput {
   name: string;
 }
 
+export interface AuthUser {
+  id: string;
+  email: string;
+  role: string;
+}
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+}
+
+export interface Paginated<T> {
+  data: T[];
+  meta: PaginationMeta;
+}
+
 export interface HealthStatus {
   status: string;
   service: string;

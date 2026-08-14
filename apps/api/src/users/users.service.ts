@@ -1,7 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import type { Prisma } from '@repo/database';
-import type { CreateUserInput, User } from '@repo/types';
+import type {
+  CreateUserInput,
+  Paginated,
+  PaginationMeta,
+  User,
+} from '@repo/types';
 import { PrismaService } from '../database/database.module';
+import type { PaginationParams } from '../common';
 
 type UserWithPosts = Prisma.UserGetPayload<{ include: { posts: true } }>;
 
@@ -22,12 +28,24 @@ function toUser(user: UserWithPosts): User {
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findAll(): Promise<User[]> {
-    const users = await this.prisma.client.user.findMany({
-      include: { posts: true },
-      orderBy: { createdAt: 'asc' },
-    });
-    return users.map(toUser);
+  async findAll(pagination: PaginationParams): Promise<Paginated<User>> {
+    const [users, total] = await Promise.all([
+      this.prisma.client.user.findMany({
+        include: { posts: true },
+        orderBy: { createdAt: 'asc' },
+        skip: pagination.skip,
+        take: pagination.limit,
+      }),
+      this.prisma.client.user.count(),
+    ]);
+
+    const meta: PaginationMeta = {
+      page: pagination.page,
+      limit: pagination.limit,
+      total,
+    };
+
+    return { data: users.map(toUser), meta };
   }
 
   async create(data: CreateUserInput): Promise<User> {

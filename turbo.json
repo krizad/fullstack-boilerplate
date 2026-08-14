@@ -21,5 +21,17 @@
       "cache": false
     }
   },
-  "globalEnv": ["NODE_ENV", "DATABASE_URL", "DIRECT_URL", "API_URL", "PORT"]
+  "globalEnv": [
+    "NODE_ENV",
+    "DATABASE_URL",
+    "DIRECT_URL",
+    "API_URL",
+    "PORT",
+    "AUTH_ENABLED",
+    "SUPABASE_URL",
+    "SUPABASE_JWT_SECRET",
+    "NEXT_PUBLIC_AUTH_ENABLED",
+    "NEXT_PUBLIC_SUPABASE_URL",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY"
+  ]
 }

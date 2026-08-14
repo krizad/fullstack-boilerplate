@@ -66,6 +66,26 @@ All errors share one shape:
 }
 ```
 
+### Authentication (optional, feature-flagged)
+
+Supabase Auth integration with an on/off flag — off by default (`AUTH_ENABLED=false`),
+all API routes open. Set `AUTH_ENABLED=true` (+ Supabase env vars) to require
+Supabase JWTs on every route except `GET /health` (marked `@Public()`), and to
+enable the `/login` page and session UI in the web app.
+
+```bash
+# In root .env:
+AUTH_ENABLED="true"
+SUPABASE_URL="https://<project-ref>.supabase.co"
+SUPABASE_JWT_SECRET="<jwt-secret>"
+NEXT_PUBLIC_AUTH_ENABLED="true"
+NEXT_PUBLIC_SUPABASE_URL="https://<project-ref>.supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY="<anon-key>"
+```
+
+Full details (flag matrix, guard behaviour, local testing without Supabase):
+[`docs/auth.md`](docs/auth.md)
+
 ## Commands
 
 | Command            | Description                          |

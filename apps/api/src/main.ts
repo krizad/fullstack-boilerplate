@@ -19,6 +19,7 @@ async function bootstrap() {
     .setTitle('Fullstack Boilerplate API')
     .setDescription('NestJS 11 + Prisma 7 REST API')
     .setVersion('1.0')
+    .addBearerAuth()
     .addTag('users', 'User management')
     .addTag('health', 'Service health')
     .build();
