@@ -1,3 +1,6 @@
+> [!WARNING]
+> **This repository is archived.** It has been merged into [krizad/krizad-templates](https://github.com/krizad/krizad-templates) (`templates/fullstack-next-nest`). Please use the new repository for updates and issues.
+
 # Fullstack Boilerplate
 
 Turborepo + pnpm monorepo with Next.js 16, NestJS 11, Prisma 7 and PostgreSQL.
